@@ -22,6 +22,12 @@ const img = f => 'data:image/png;base64,' + fs.readFileSync(path.join(shots, f))
   await b.close();
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-framerate', String(FPS), '-i', path.join(out, 'f%04d.jpg'),
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
-    path.join(__dirname, 'activity-tracker-ad.mp4')]);
+    path.join(__dirname, 'activity-tracker-ad-silent.mp4')]);
+  // Synthesise the soundtrack and mux it in, normalised to -14 LUFS for Instagram.
+  const wav = path.join(__dirname, 'music.wav');
+  execFileSync('python3', [path.join(__dirname, 'music.py'), wav]);
+  execFileSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', path.join(__dirname, 'activity-tracker-ad-silent.mp4'), '-i', wav,
+    '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '192k',
+    '-ar', '44100', '-shortest', '-movflags', '+faststart', path.join(__dirname, 'activity-tracker-ad.mp4')]);
   console.log('done', n, 'frames');
 })();
