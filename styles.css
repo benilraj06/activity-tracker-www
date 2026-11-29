@@ -365,3 +365,10 @@ details p { padding: 0 24px 22px; color: var(--muted); }
 }
 .footer a.muted { text-decoration: none; }
 .footer a.muted:hover { color: var(--text); }
+
+/* Official Google Play badge (image includes its own clear space) */
+.play-badge { display: inline-flex; align-items: center; transition: transform .2s; }
+.play-badge:hover { transform: translateY(-2px); }
+.play-badge img { width: auto; height: 66px; margin: -6px; }
+.play-badge-lg img { height: 80px; margin: -7px auto; }
+.legal-note { flex-basis: 100%; margin: 4px 0 0; font-size: .78rem; color: var(--muted); }
