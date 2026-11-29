@@ -1,0 +1,151 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1080px;height:1920px;overflow:hidden;font-family:Inter,sans-serif;color:#fff}
+#bg{position:absolute;inset:0}
+#glow{position:absolute;width:1400px;height:1400px;border-radius:50%;left:-160px;top:-300px;
+  background:radial-gradient(circle,rgba(255,255,255,.22),transparent 60%)}
+.layer{position:absolute;inset:0;opacity:0}
+.head{position:absolute;left:60px;right:60px;top:270px;text-align:center;font-weight:900;font-size:96px;line-height:1.05;letter-spacing:-.035em}
+.sub{position:absolute;left:80px;right:80px;text-align:center;font-weight:600;font-size:44px;opacity:.92}
+.phone{position:absolute;left:50%;width:560px;border-radius:64px;padding:14px;background:#0d0d12;
+  box-shadow:0 60px 120px -30px rgba(0,0,0,.55)}
+.phone img{display:block;width:100%;border-radius:52px}
+.q{position:absolute;left:70px;right:70px;padding:34px 40px;border-radius:40px;background:rgba(255,255,255,.14);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.22);font-size:54px;font-weight:700;letter-spacing:-.02em}
+.q .e{margin-right:18px}
+.chip{display:inline-block;padding:22px 34px;border-radius:999px;background:rgba(255,255,255,.16);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25);font-size:44px;font-weight:700;margin:12px}
+.ripple{position:absolute;border-radius:50%;border:10px solid rgba(255,255,255,.9);transform:translate(-50%,-50%)}
+.plus1{position:absolute;font-size:110px;font-weight:900;text-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast{position:absolute;left:50%;padding:24px 40px;border-radius:28px;background:#14151A;font-size:40px;font-weight:600;white-space:nowrap;
+  box-shadow:0 20px 50px rgba(0,0,0,.4)}
+.cta{display:inline-flex;align-items:center;gap:22px;padding:34px 58px;border-radius:999px;background:#fff;color:#3A3AA6;
+  font-size:52px;font-weight:800;box-shadow:0 30px 60px -15px rgba(0,0,0,.45)}
+.cta svg{width:52px;height:52px}
+</style></head>
+<body>
+<div id="bg"></div><div id="glow"></div>
+
+<!-- S1 hook -->
+<div class="layer" id="s1">
+  <div class="q" id="q1" style="top:420px"><span class="e">💧</span>Did I drink enough water?</div>
+  <div class="q" id="q2" style="top:640px"><span class="e">💊</span>Did I take my vitamins?</div>
+  <div class="q" id="q3" style="top:860px"><span class="e">☕</span>Is this my 3rd coffee… or 4th?</div>
+  <div class="head" id="h1" style="top:1150px;font-size:120px">Stop guessing.</div>
+</div>
+
+<!-- S2 record -->
+<div class="layer" id="s2">
+  <div class="head" id="h2">Log anything<br>with one tap.</div>
+  <div class="phone" id="p2"><img src="IMG_record"></div>
+  <div class="ripple" id="r2"></div><div class="ripple" id="r2b"></div>
+  <div class="plus1" id="plus">+1</div>
+  <div class="toast" id="toast">✓ Recorded · 12:52 PM</div>
+</div>
+
+<!-- S3 stats -->
+<div class="layer" id="s3">
+  <div class="head" id="h3">See your<br>real patterns.</div>
+  <div class="phone" id="p3"><img src="IMG_stats"></div>
+</div>
+
+<!-- S4 widgets -->
+<div class="layer" id="s4">
+  <div class="head" id="h4">Tap right from<br>your home screen.</div>
+  <img id="w4" src="IMG_widgets" style="position:absolute;left:50%;width:940px;border-radius:52px;box-shadow:0 60px 120px -30px rgba(0,0,0,.55)">
+</div>
+
+<!-- S5 privacy -->
+<div class="layer" id="s5">
+  <div class="head" id="h5">Private.<br>Simple. Free.</div>
+  <div class="phone" id="p5"><img src="IMG_dark"></div>
+  <div id="chips" style="position:absolute;left:40px;right:40px;top:1330px;text-align:center">
+    <span class="chip" id="c1">🔒 No account</span><span class="chip" id="c2">🚫 No ads</span><span class="chip" id="c3">📱 Data stays on your phone</span>
+  </div>
+</div>
+
+<!-- S6 end card -->
+<div class="layer" id="s6">
+  <div id="logoWrap" style="position:absolute;left:50%;top:430px;width:260px;height:260px;margin-left:-130px;background:#fff;border-radius:64px;padding:30px;box-shadow:0 40px 80px -20px rgba(0,0,0,.45)">
+    <svg viewBox="0 0 100 100" fill="none" id="logo"><circle id="ring" cx="50" cy="50" r="34" stroke="#FF5A36" stroke-width="9" stroke-linecap="round" stroke-dasharray="168 214" transform="rotate(-90 50 50)"/><path id="pulse" d="M28 52 L38 52 L44 38 L52 66 L58 46 L63 52 L72 52" stroke="#101828" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1 1"/></svg>
+  </div>
+  <div class="head" id="h6" style="top:780px;font-size:104px">Activity Tracker</div>
+  <div class="sub" id="sub6" style="top:920px">Log anything. See the patterns.</div>
+  <div id="ctaWrap" style="position:absolute;left:0;right:0;top:1110px;text-align:center">
+    <div class="cta" id="cta"><svg viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z" fill="currentColor"/></svg>Get it on Google Play</div>
+  </div>
+  <div class="sub" id="foot6" style="top:1330px;font-size:38px">Free · No ads · No account</div>
+</div>
+
+<script>
+const $=id=>document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const p=(t,a,b)=>clamp((t-a)/(b-a));
+const eo=x=>1-Math.pow(1-x,3);                       // ease out cubic
+const back=x=>{const c=1.7;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)}; // overshoot
+const mix=(a,b,x)=>a+(b-a)*x;
+const S=[ // [id, start, end, colours]
+  ['s1',0,3.4,['#1E1E5A','#5B2A86']],
+  ['s2',3.4,6.6,['#0D9488','#0B6F6A']],
+  ['s3',6.6,9.6,['#0284C7','#5B5BD6']],
+  ['s4',9.6,12.4,['#F97316','#E5576B']],
+  ['s5',12.4,15.0,['#1E1E5A','#3A2A86']],
+  ['s6',15.0,19.0,['#5B5BD6','#EC4899']],
+];
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lerpC=(a,b,x)=>{a=hex(a);b=hex(b);return `rgb(${a.map((v,i)=>Math.round(mix(v,b[i],x))).join(',')})`};
+const fadeIO=(t,a,b,d=.35)=>Math.min(p(t,a,a+d),1-p(t,b-d,b));
+function inUp(el,t,start,dist=60,dur=.5){const x=eo(p(t,start,start+dur));el.style.opacity=x;el.style.transform=`translateY(${(1-x)*dist}px)`;}
+
+window.render=function(t){
+  // background colour follows the active scene, blending at boundaries
+  let i=S.findIndex(s=>t<s[2]); if(i<0)i=S.length-1;
+  const cur=S[i], nxt=S[Math.min(i+1,S.length-1)], bl=p(t,cur[2]-.35,cur[2]);
+  const c1=lerpC(cur[3][0],nxt[3][0],bl), c2=lerpC(cur[3][1],nxt[3][1],bl);
+  $('bg').style.background=`linear-gradient(160deg,${c1},${c2})`;
+  $('glow').style.transform=`translate(${Math.sin(t*.6)*80}px,${Math.cos(t*.5)*60}px)`;
+  for(const [id,a,b] of S){ $(id).style.opacity = id==='s6' ? p(t,a,a+.35) : fadeIO(t,a,b); }
+
+  // S1
+  ['q1','q2','q3'].forEach((q,k)=>{const x=back(p(t,.2+k*.55,.75+k*.55));$(q).style.opacity=clamp(x);$(q).style.transform=`scale(${mix(.7,1,x)})`;});
+  {const x=back(p(t,2.1,2.6));$('h1').style.opacity=clamp(x);$('h1').style.transform=`scale(${mix(.6,1,x)})`;}
+
+  // phone helper: slide up + gentle float
+  const phone=(id,start,top)=>{const x=eo(p(t,start,start+.7));$(id).style.top=top+'px';
+    $(id).style.transform=`translate(-50%,${(1-x)*700+Math.sin(t*1.4)*8}px) rotate(${(1-x)*-6}deg)`;};
+
+  // S2 record
+  inUp($('h2'),t,3.55); phone('p2',3.5,560);
+  {const tap=4.6, bx=540, by=560+14+(450*560/450)*0; // record button centre in screenshot ≈ (225,437) of 450x1000
+    const sc=(560-28)/450, cx=540, cy=560+14+437*sc;
+    for(const [rid,off] of [['r2',0],['r2b',.15]]){const x=p(t,tap+off,tap+off+.7);const r=$(rid);
+      r.style.left=cx+'px';r.style.top=cy+'px';const d=mix(120,520,eo(x));r.style.width=r.style.height=d+'px';r.style.opacity=x>0&&x<1?(1-x):0;}
+    const y=p(t,tap,tap+.9);$('plus').style.left=(cx+170)+'px';$('plus').style.top=(cy-80-eo(y)*160)+'px';$('plus').style.opacity=y>0&&y<1?Math.min(1,(1-y)*2):0;
+    const z=back(p(t,tap+.3,tap+.75));$('toast').style.top='1600px';$('toast').style.opacity=clamp(z)*(1-p(t,6.2,6.5));$('toast').style.transform=`translate(-50%,${(1-z)*80}px)`;
+  }
+
+  // S3 stats
+  inUp($('h3'),t,6.75); phone('p3',6.7,560);
+  // S4 widgets
+  inUp($('h4'),t,9.75);
+  {const x=back(p(t,9.8,10.5));const w=$('w4');w.style.top='600px';w.style.opacity=clamp(x*1.4);w.style.transform=`translateX(-50%) scale(${mix(.6,1,x)}) rotate(${Math.sin(t*1.2)*1}deg)`;}
+  // S5
+  inUp($('h5'),t,12.55); phone('p5',12.5,560);
+  ['c1','c2','c3'].forEach((c,k)=>{const x=back(p(t,13.1+k*.25,13.55+k*.25));$(c).style.opacity=clamp(x);$(c).style.transform=`scale(${mix(.5,1,x)})`;});
+  // keep S5 phone short so chips are visible: crop via clip
+  $('p5').style.webkitMaskImage=$('p5').style.maskImage='linear-gradient(to bottom,#000 38%,transparent 56%)';
+
+  // S6 end card
+  {const x=back(p(t,15.1,15.7));$('logoWrap').style.transform=`scale(${mix(.3,1,x)})`;$('logoWrap').style.opacity=clamp(x*1.5);
+    const r=eo(p(t,15.4,16.2));$('ring').setAttribute('stroke-dasharray',`${168*r} 214`);
+    const pu=eo(p(t,15.9,16.5));$('pulse').setAttribute('stroke-dashoffset',1-pu);
+    inUp($('h6'),t,16.0); inUp($('sub6'),t,16.25);
+    const c=back(p(t,16.5,17.0));const pulse=1+Math.max(0,Math.sin((t-17)*5))*.04*(t>17);
+    $('cta').style.opacity=clamp(c*1.5);$('cta').style.transform=`scale(${mix(.6,1,c)*pulse})`;
+    inUp($('foot6'),t,16.9);}
+};
+render(0);
+</script></body></html>
