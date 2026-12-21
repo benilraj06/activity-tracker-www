@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://activity-tracker.vibefactory.in/sitemap.xml
